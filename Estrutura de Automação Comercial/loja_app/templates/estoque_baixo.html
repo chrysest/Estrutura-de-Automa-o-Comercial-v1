@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Baixo & Reposição</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #f4f6f9;
+            --bg-sidebar: #1e1e2d;
+            --bg-card: #ffffff;
+            --text-main: #2b2d42;
+            --text-muted: #8d99ae;
+            --accent-purple: #6c5ce7;
+            --accent-green: #00b894;
+            --accent-blue: #0984e3;
+            --accent-red: #d63031;
+            --border-color: #e9ecef;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background-color: var(--bg-sidebar); color: #fff; display: flex; flex-direction: column; }
+        .sidebar-header { padding: 24px 20px; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .sidebar-header i { color: var(--accent-purple); font-size: 1.5rem; }
+        .sidebar-menu { list-style: none; padding: 20px 10px; flex: 1; }
+        .sidebar-menu li { margin-bottom: 6px; }
+        .menu-link { display: flex; align-items: center; gap: 14px; padding: 12px 16px; color: #a2a3b7; text-decoration: none; font-weight: 500; border-radius: var(--radius); transition: var(--transition); }
+        .menu-link:hover, .menu-link.active { background: rgba(108, 92, 231, 0.15); color: #ffffff; }
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .top-header { background: var(--bg-card); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+        .content-body { padding: 30px; }
+        .btn { padding: 10px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+        .btn-success { background: var(--accent-green); color: #fff; box-shadow: 0 4px 12px rgba(0, 184, 148, 0.2); }
+        .btn-success:hover { background: #00a383; }
+        .table-card { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border-color); overflow: hidden; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #fafbfc; padding: 14px 20px; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border-color); text-transform: uppercase; }
+        td { padding: 12px 20px; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; vertical-align: middle; }
+        .badge-low { background: rgba(214, 48, 49, 0.15); color: var(--accent-red); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Painel Gestão</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/admin" class="menu-link"><i class="fa-solid fa-house"></i><span>Início</span></a></li>
+            <li><a href="/estoque" class="menu-link"><i class="fa-solid fa-boxes-stacked"></i><span>Catálogo & Stock</span></a></li>
+            <li><a href="/estoque/baixo" class="menu-link active"><i class="fa-solid fa-triangle-exclamation"></i><span>Stock Baixo</span></a></li>
+            <li><a href="/planilha" class="menu-link"><i class="fa-solid fa-table"></i><span>Editor de Planilha</span></a></li>
+            <li><a href="/importar" class="menu-link"><i class="fa-solid fa-file-import"></i><span>Importação</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div>
+                <h2>Alertas de Stock Baixo</h2>
+                <p>Produtos com quantidade igual ou inferior a 5 unidades</p>
+            </div>
+            <!-- BOTÃO DE DOWNLOAD DIRETO DO EXCEL DE STOCK BAIXO -->
+            <a href="{{ url_for('exportar_estoque_baixo') }}" class="btn btn-success">
+                <i class="fa-solid fa-file-excel"></i> Baixar Relatório de Stock Baixo
+            </a>
+        </header>
+
+        <main class="content-body">
+            <div class="table-card">
+                {% if produtos and produtos|length > 0 %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Qtd Restante</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in produtos %}
+                        <tr>
+                            <td><strong>#{{ p.id }}</strong></td>
+                            <td>{{ p.nome }}</td>
+                            <td>{{ p.categoria }}</td>
+                            <td>R$ {{ "%.2f"|format(p.preco|float) }}</td>
+                            <td><strong>{{ p.quantidade }}</strong></td>
+                            <td><span class="badge-low">Crítico</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div style="padding: 40px; text-align: center; color: var(--text-muted);">
+                    <i class="fa-solid fa-circle-check" style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-green);"></i>
+                    <p>Maravilha! Nenhum produto com stock baixo no momento.</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+Atue como um advogado especialista em Direito Digital, Contratos Comerciais e Direito do Consumidor/Empresarial brasileiro. 
+
+Preciso que você crie um modelo de "Contrato de Prestação de Serviços de Implantação, Licenciamento e Suporte de Sistema de Gestão (ERP/Stock)" estruturado para o mercado brasileiro.
+
+Contexto do Software (o sistema que o contrato vai cobrir):
+- É um software web modular focado em gestão de stock/catálogo, emissão de etiquetas de código de barras em PDF, editor de planilhas integrado e um futuro Painel Financeiro.
+- O público-alvo são micro e pequenas empresas (comércio e varejo).
+
+O contrato deve conter as seguintes cláusulas essenciais e bem detalhadas:
+1. Identificação Completa das Partes (Contratante e Contratada).
+2. Objeto do Contrato (Licenciamento de uso do software de gestão de stock, catálogo e financeiro, incluindo módulos de código de barras e relatórios).
+3. Vigência e Forma de Renovação.
+4. Valor, Forma de Pagamento e Condições de Reajuste/Atraso.
+5. Obrigações da Contratada (Disponibilidade, suporte técnico, atualizações e segurança dos dados).
+6. Obrigações da Contratante (Fornecimento correto de dados, uso adequado do sistema, pagamento em dia).
+7. Propriedade Intelectual (O software pertence à Contratada; a Contratante tem apenas a licença de uso não exclusiva).
+8. Privacidade, LGPD e Segurança de Dados (Tratamento dos dados de stock e financeiros dos clientes).
+9. Limitação de Responsabilidade (Indisponibilidade por falhas de internet do cliente, mau uso, etc.).
+10. Rescisão, Multas por Quebra de Contrato e Condições de Encerramento.
+11. Foro e Legislação Aplicável.
+
+Por favor, redija o contrato de forma clara, jurídica mas acessível (sem juridiquês excessivo), com espaços demarcados entre colchetes como [NOME DA EMPRESA], [CNPJ], [VALOR], etc., para que eu possa preencher facilmente depois.

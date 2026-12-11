@@ -1,0 +1,585 @@
+contrato de assinatura do sistema, e não um contrato de “venda do software”.
+
+A empresa está contratando o uso da sua plataforma, enquanto você continua sendo o proprietário do sistema. No Brasil, a prestação de serviços pode ser contratada mediante remuneração, e o Código Civil disciplina essa relação.
+
+Além disso, como sua plataforma vai tratar nome, telefone, endereço e informações de pedidos de clientes, LGPD precisa entrar no desenho do contrato. Em uma situação típica, a empresa cliente tende a ser a responsável pelas decisões sobre os dados, enquanto você atua como operador conforme as instruções dela; a ANPD e órgãos federais recomendam formalizar essas responsabilidades contratualmente.
+
+Eu estruturaria sua relação comercial assim
+                   SUA EMPRESA
+                       │
+                       │ CONTRATO SaaS
+                       ▼
+                 EMPRESA CLIENTE
+                       │
+             ┌─────────┴──────────┐
+             │                    │
+        paga mensalidade      usa plataforma
+             │                    │
+             ▼                    ▼
+         seu sistema       clientes dela usam
+
+E o contrato teria aproximadamente esta estrutura:
+
+1. Identificação das partes
+
+Você:
+
+Nome / Razão Social:
+CPF/CNPJ:
+Endereço:
+E-mail:
+
+Cliente:
+
+Razão Social / Nome:
+CNPJ:
+Endereço:
+Representante legal:
+E-mail:
+
+Isso parece banal, mas é uma das partes básicas de um contrato de prestação de serviços. A legislação também prevê a qualificação das partes como elemento de contratos de prestação de serviços em determinados contextos.
+
+2. Objeto do contrato
+
+Aqui você explica o que está sendo contratado.
+
+Algo na linha de:
+
+A CONTRATADA disponibilizará à CONTRATANTE acesso à plataforma de atendimento e vendas automatizadas, composta por sistema de atendimento, agente de inteligência artificial, catálogo de produtos e/ou serviços, gestão de pedidos, meios de pagamento, opções de entrega/retirada e painel administrativo.
+
+O ponto importante é não prometer coisa demais.
+
+Seu produto atual:
+
+✓ Atendimento automatizado
+✓ Consulta de produtos
+✓ Consulta de serviços
+✓ Carrinho
+✓ Pedidos
+✓ Pagamentos
+✓ Entrega/retirada
+✓ Painel administrativo
+
+Não coloque:
+
+✗ disponibilidade 100%
+✗ vendas garantidas
+✗ determinada quantidade de clientes
+✗ IA sem erros
+
+Você está fornecendo a ferramenta, não garantindo que ela vai vender X reais.
+
+3. Como a plataforma funciona
+
+Eu colocaria uma descrição curta:
+
+A plataforma permite que clientes da CONTRATANTE
+consultem produtos/serviços e realizem pedidos por
+meio dos canais disponibilizados pela CONTRATADA.
+
+Os pedidos aprovados serão disponibilizados no painel
+administrativo da CONTRATANTE para execução, preparação,
+entrega, retirada ou conclusão do serviço.
+
+Isso deixa muito claro onde termina sua responsabilidade e começa a do comércio.
+
+4. Obrigações da sua empresa
+
+Você se compromete a:
+
+✓ disponibilizar o sistema
+✓ manter a infraestrutura
+✓ corrigir falhas técnicas
+✓ manter o painel funcionando
+✓ realizar atualizações
+✓ proteger as credenciais
+✓ prestar suporte conforme contratado
+
+Mas eu acrescentaria:
+
+A CONTRATADA não será responsável pela veracidade, atualização ou disponibilidade dos produtos, preços, estoque, serviços, horários, taxas e demais informações fornecidas pela CONTRATANTE.
+
+Isso é muito importante.
+
+Imagine o dono esquecer de atualizar:
+
+Tênis
+R$ 199
+estoque = 10
+
+e na verdade acabou.
+
+Não pode parecer que foi você que prometeu aquele estoque.
+
+5. Obrigações da empresa cliente
+
+Aqui você protege seu negócio.
+
+A empresa fica responsável por:
+
+✓ manter produtos atualizados
+✓ informar preços corretos
+✓ manter estoque correto
+✓ cadastrar serviços corretamente
+✓ informar horários
+✓ configurar pagamentos
+✓ cumprir os pedidos
+✓ realizar entregas
+✓ atender reclamações relacionadas ao próprio produto
+
+Por exemplo, se o cliente comprar:
+
+"Camisa azul — R$ 100"
+
+e o dono cadastrou errado, o problema operacional é da loja.
+
+6. Pagamento da assinatura
+
+Aqui eu faria extremamente simples.
+
+PLANO: Básico
+
+Valor:
+R$ XXX/mês
+
+Vencimento:
+Todo dia XX
+
+Forma:
+PIX / boleto / cartão
+
+Período:
+mensal
+
+Você pode ter:
+
+Taxa de implantação:
+R$ 0 / R$ X
+
+Mensalidade:
+R$ X
+
+Integração personalizada:
+R$ X
+
+E deixar serviços adicionais separados.
+
+Por exemplo:
+
+MENSALIDADE
++
+integração personalizada
++
+desenvolvimento específico
+
+Isso evita você aceitar uma mensalidade pequena e acabar fazendo 30 horas de programação personalizada de graça.
+
+7. O que acontece se não pagar?
+
+Coloque uma regra clara.
+
+Exemplo conceitual:
+
+Atraso
+ ↓
+notificação
+ ↓
+X dias
+ ↓
+suspensão temporária
+ ↓
+X dias adicionais
+ ↓
+rescisão
+
+E especifique o que acontece com os dados/pedidos durante esse período.
+
+8. Cancelamento
+
+Para o seu modelo, eu não começaria com contratos longos de 12, 24 ou 36 meses.
+
+Uma empresa pequena provavelmente terá muito mais facilidade para aceitar:
+
+mensalidade + cancelamento com aviso prévio.
+
+Por exemplo:
+
+Contrato por prazo indeterminado.
+
+Qualquer parte pode solicitar encerramento
+mediante aviso prévio de 30 dias.
+
+Os detalhes exatos devem ser revisados por um advogado antes de você colocar isso como contrato definitivo.
+
+9. Dados e LGPD
+
+Essa parte é importante no seu negócio.
+
+Você estará lidando com:
+
+Nome
+Telefone
+Endereço
+Pedidos
+Histórico
+Possivelmente dados relacionados a pagamento
+
+A LGPD distingue controlador e operador; o operador trata dados pessoais em nome do controlador e de acordo com suas instruções.
+
+Então eu faria no contrato uma seção específica:
+
+"Proteção de Dados"
+
+Ela deveria estabelecer, entre outras coisas:
+
+A empresa cliente define as finalidades do tratamento
+dos dados de seus clientes.
+
+Você tratará esses dados somente para prestar os serviços
+contratados.
+
+Você deverá adotar medidas de segurança adequadas.
+
+Os dados não poderão ser utilizados para finalidade própria
+não autorizada.
+
+Após o encerramento, os dados serão eliminados ou devolvidos
+conforme as regras estabelecidas.
+
+Órgãos públicos que estruturam contratos sob a LGPD também destacam justamente finalidade, segurança, descarte/devolução dos dados e regras para suboperadores como pontos contratuais relevantes.
+
+Isso merece uma revisão jurídica quando você estiver perto de vender oficialmente.
+
+10. Pagamentos
+
+Aqui eu colocaria uma cláusula muito importante:
+
+A CONTRATADA fornece a infraestrutura e/ou integração tecnológica para disponibilização dos meios de pagamento cadastrados pela CONTRATANTE, não sendo responsável pela liquidação financeira realizada por instituições financeiras, adquirentes, gateways ou intermediadores.
+
+Porque seu sistema pode fazer:
+
+cliente
+ ↓
+checkout
+ ↓
+Mercado Pago / outro
+
+Mas você não é o banco.
+
+Se o gateway estiver fora do ar, por exemplo, não faz sentido assumir responsabilidade pelo processamento financeiro.
+
+11. Entrega
+
+Mesma lógica.
+
+Você fornece:
+
+sistema
+ ↓
+cliente escolhe entrega
+ ↓
+pedido aparece
+
+Mas quem efetivamente entrega é:
+
+LOJA
+ ↓
+motoboy / transportadora / funcionário
+ ↓
+CLIENTE
+
+Então:
+
+A responsabilidade pela separação, preparação, qualidade, disponibilidade, entrega ou disponibilização para retirada dos produtos e serviços será da CONTRATANTE.
+
+Isso precisa ser bem definido.
+
+12. IA
+
+Eu colocaria uma seção própria.
+
+Algo como:
+
+A plataforma utiliza recursos automatizados de inteligência artificial destinados à interpretação de mensagens, busca de produtos e serviços, apresentação de informações e apoio à realização de pedidos.
+
+E:
+
+A CONTRATANTE reconhece que respostas automatizadas podem apresentar limitações e se compromete a manter corretas as informações utilizadas pela plataforma.
+
+Isso evita vender a ideia de:
+
+"Minha IA é perfeita."
+
+Porque não existe isso.
+
+13. Disponibilidade do serviço
+
+Não prometa "nunca vai cair".
+
+Você pode ter algo como:
+
+A CONTRATADA empregará esforços razoáveis para manter a disponibilidade da plataforma, podendo ocorrer indisponibilidades decorrentes de manutenção, falhas de terceiros, internet, infraestrutura, serviços de terceiros ou eventos fora de seu controle.
+
+Quando você crescer, poderá criar um SLA de verdade.
+
+No início, não complicaria.
+
+14. Propriedade intelectual
+
+Essa é essencial.
+
+O contrato deveria dizer que:
+
+O SOFTWARE
++
+código
++
+interface
++
+arquitetura
++
+marca
++
+sistema
++
+agente
+
+continuam sendo seus.
+
+A empresa está recebendo:
+
+direito de utilização da plataforma durante a vigência do contrato.
+
+Ela não está comprando o código-fonte.
+
+15. Confidencialidade
+
+As duas partes podem concordar em não divulgar:
+
+informações comerciais
+dados
+credenciais
+configurações
+informações técnicas
+informações estratégicas
+
+Isso é útil especialmente quando você começar a lidar com dados internos dos clientes.
+
+16. Suporte
+
+Eu definiria claramente.
+
+Por exemplo:
+
+SUPORTE BÁSICO
+
+Segunda a sexta
+08:00 – 18:00
+
+E talvez uma forma de contato:
+
+WhatsApp
+E-mail
+Painel
+
+Não coloque:
+
+"suporte 24 horas"
+
+se você estiver sozinho. 😭
+
+17. Assinatura
+
+Pode ser um contrato eletrônico.
+
+No começo você pode ter:
+
+CONTRATO
+   ↓
+cliente lê
+   ↓
+aceita
+   ↓
+assina eletronicamente
+   ↓
+recebe cópia
+   ↓
+acesso liberado
+
+Uma plataforma de assinatura eletrônica pode simplificar isso bastante.
+
+O seu produto comercialmente ficaria assim
+
+Eu criaria 3 documentos, não um documento gigante.
+
+                  CLIENTE
+                     │
+          ┌──────────┼──────────┐
+          ▼          ▼          ▼
+       CONTRATO    POLÍTICA    TERMO
+       SaaS        PRIVACIDADE  DE USO
+1. Contrato SaaS
+
+Define:
+
+preço
+prazo
+pagamento
+serviço
+responsabilidades
+cancelamento
+suporte
+2. Política de Privacidade
+
+Explica como sua plataforma trata dados.
+
+3. Termos de Uso
+
+Regras gerais da plataforma.
+
+E eu criaria uma "ficha comercial" junto
+
+Na hora de vender, você não manda 15 páginas de contrato logo de cara.
+
+Primeiro:
+
+PROPOSTA COMERCIAL
+
+LOJA DO JOÃO
+
+Plano:
+Profissional
+
+Mensalidade:
+R$ XXX
+
+Implantação:
+R$ XXX
+
+Inclui:
+✓ Agente IA
+✓ Catálogo
+✓ Pedidos
+✓ Checkout
+✓ PIX
+✓ Entrega/retirada
+✓ Painel
+✓ Suporte
+
+Prazo de implantação:
+X dias
+
+Validade da proposta:
+X dias
+
+O cliente aceita:
+
+PROPOSTA
+   ↓
+CONTRATO
+   ↓
+PAGAMENTO
+   ↓
+CONFIGURAÇÃO
+   ↓
+ATIVAÇÃO
+
+Isso é muito mais profissional.
+
+E para seus 100 primeiros clientes...
+
+Eu tentaria deixar o contrato quase produtoizado.
+
+Você não quer negociar tudo individualmente.
+
+Algo assim:
+
+PLANO LOCAL
+
+R$ XX/mês
+
+✓ 1 empresa
+✓ 1 painel
+✓ Catálogo
+✓ IA
+✓ Pedidos
+✓ Pagamento
+✓ Entrega/retirada
+✓ Suporte
+
+Aí:
+
+Cliente 001
+Contrato padrão
+
+Cliente 002
+Contrato padrão
+
+Cliente 003
+Contrato padrão
+...
+Cliente 100
+Contrato padrão
+
+Só muda:
+
+empresa
+CNPJ
+responsável
+plano
+preço
+data
+
+Isso vai economizar uma quantidade absurda de dor de cabeça.
+
+Uma estrutura enxuta do contrato ficaria
+CONTRATO DE LICENÇA DE USO DE SOFTWARE
+E PRESTAÇÃO DE SERVIÇOS SaaS
+
+1. DAS PARTES
+
+2. DO OBJETO
+
+3. DO FUNCIONAMENTO DA PLATAFORMA
+
+4. DAS OBRIGAÇÕES DA CONTRATADA
+
+5. DAS OBRIGAÇÕES DA CONTRATANTE
+
+6. DO PREÇO E PAGAMENTO
+
+7. DO PAGAMENTO DOS PEDIDOS DOS CLIENTES
+
+8. DA ENTREGA E RETIRADA
+
+9. DA INTELIGÊNCIA ARTIFICIAL
+
+10. DA PROTEÇÃO DE DADOS — LGPD
+
+11. DA SEGURANÇA
+
+12. DA DISPONIBILIDADE E MANUTENÇÃO
+
+13. DO SUPORTE
+
+14. DA PROPRIEDADE INTELECTUAL
+
+15. DA CONFIDENCIALIDADE
+
+16. DA VIGÊNCIA
+
+17. DA SUSPENSÃO
+
+18. DA RESCISÃO
+
+19. DAS RESPONSABILIDADES
+
+20. DAS DISPOSIÇÕES GERAIS
+
+21. DO FORO
+
+ASSINATURAS
+
+Essa é a estrutura que eu usaria como ponto de partida, não como contrato pronto para você copiar e vender sem revisão. Como envolve responsabilidade, LGPD, pagamentos e prestação de serviço, vale muito a pena um advogado brasileiro revisar a versão final antes do primeiro contrato pago. A própria ANPD ressalta responsabilidades distintas entre controlador e operador e a importância de formalizar essa relação.
+
+E tem uma coisa que eu faria especialmente no seu caso: montar dois contratos-modelo — um extremamente simples para o pequeno comércio e outro mais completo para empresas maiores. Isso deixa a entrada dos seus primeiros 100 clientes muito mais tranquila.

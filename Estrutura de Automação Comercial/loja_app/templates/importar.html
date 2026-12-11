@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importação de Dados | Stock</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #f4f6f9;
+            --bg-sidebar: #1e1e2d;
+            --bg-card: #ffffff;
+            --text-main: #2b2d42;
+            --text-muted: #8d99ae;
+            --accent-purple: #6c5ce7;
+            --accent-green: #00b894;
+            --border-color: #e9ecef;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        .sidebar { width: 260px; background-color: var(--bg-sidebar); color: #fff; display: flex; flex-direction: column; }
+        .sidebar-header { padding: 24px 20px; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .sidebar-menu { list-style: none; padding: 20px 10px; }
+        .menu-link { display: flex; align-items: center; gap: 14px; padding: 12px 16px; color: #a2a3b7; text-decoration: none; font-weight: 500; border-radius: var(--radius); }
+        .menu-link:hover, .menu-link.active { background: rgba(108, 92, 231, 0.15); color: #ffffff; }
+
+        .main-wrapper { flex: 1; padding: 30px; overflow-y: auto; }
+        .header-title { margin-bottom: 25px; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; }
+        .card { background: var(--bg-card); padding: 25px; border-radius: var(--radius); border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+        .card h3 { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--accent-purple); }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+        input[type="file"], textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; }
+        textarea { height: 160px; font-family: monospace; resize: vertical; }
+
+        .btn { background: var(--accent-purple); color: #fff; padding: 12px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .alert-success { background: rgba(0, 184, 148, 0.15); color: var(--accent-green); padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+        .format-hint { background: #f8f9fa; padding: 10px; border-radius: 6px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Painel Gestão</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/admin" class="menu-link"><i class="fa-solid fa-house"></i><span>Início</span></a></li>
+            <li><a href="/importar" class="menu-link active"><i class="fa-solid fa-file-import"></i><span>Importar Dados</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="main-wrapper">
+        <div class="header-title">
+            <h2>Importação de Dados para o Stock</h2>
+            <p style="color: var(--text-muted);">Adicione produtos a partir de planilhas Excel, CSV ou anotações rápidas.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert-success"><i class="fa-solid fa-circle-check"></i> {{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="cards-grid">
+            <!-- OPÇÃO 1: FICHEIRO / PLANILHA -->
+            <div class="card">
+                <h3><i class="fa-solid fa-file-excel"></i> Carregar Planilha / Ficheiro</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                    Suporta ficheiros <strong>.XLSX</strong>, <strong>.XLS</strong> ou <strong>.CSV</strong>[cite: 7].
+                </p>
+                
+                <div class="format-hint">
+                    <strong>Formatos aceites:</strong> Planilhas do Excel ou delimitadas por vírgula/ponto e vírgula[cite: 7].
+                </div>
+
+                <form action="/importar" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="tipo_importacao" value="ficheiro">
+                    <div class="form-group">
+                        <label>Selecione o ficheiro:</label>
+                        <!-- Adicionados .xlsx e .xls no atributo accept -->
+                        <input type="file" name="file" accept=".xlsx, .xls, .csv, .txt" required>
+                    </div>
+                    <button type="submit" class="btn"><i class="fa-solid fa-upload"></i> Processar Ficheiro</button>
+                </form>
+            </div>
+
+            <!-- OPÇÃO 2: ANOTAÇÕES / TEXTO LIVRE -->
+            <div class="card">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Anotações / Entrada Manual</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                    Cole notas de blocos de notas, mensagens ou anotações diretas[cite: 7].
+                </p>
+
+                <div class="format-hint">
+                    <strong>Exemplo de formato para colar (1 item por linha):</strong><br>
+                    <code>Camisa Polo, 49.90, 10, Vestuário</code><br>
+                    <code>Sapatilhas Nike, 199.00, 5, Calçado</code>
+                </div>
+
+                <form action="/importar" method="POST">
+                    <input type="hidden" name="tipo_importacao" value="texto">
+                    <div class="form-group">
+                        <label>Cole aqui o texto com os produtos:</label>
+                        <textarea name="anotacoes" placeholder="Nome do Produto, Preço, Quantidade, Categoria"></textarea>
+                    </div>
+                    <button type="submit" class="btn"><i class="fa-solid fa-plus"></i> Importar Anotações</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

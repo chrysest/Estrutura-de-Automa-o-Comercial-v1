@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Planilha com Abas | Gestão</title>
+
+    <!-- FontAwesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #f4f6f9;
+            --bg-sidebar: #1e1e2d;
+            --bg-card: #ffffff;
+            --text-main: #2b2d42;
+            --text-muted: #8d99ae;
+            --accent-purple: #6c5ce7;
+            --accent-green: #00b894;
+            --accent-blue: #0984e3;
+            --accent-red: #d63031;
+            --border-color: #e9ecef;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* BARRA LATERAL (SIDEBAR) */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: #fff;
+        }
+        .sidebar-header i { color: var(--accent-purple); font-size: 1.5rem; }
+
+        .sidebar-menu { list-style: none; padding: 20px 10px; flex: 1; }
+        .sidebar-menu li { margin-bottom: 6px; }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #a2a3b7;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .menu-link:hover, .menu-link.active {
+            background: rgba(108, 92, 231, 0.15);
+            color: #ffffff;
+        }
+        .menu-link.active i, .menu-link:hover i {
+            color: var(--accent-purple);
+            transform: scale(1.1);
+        }
+        .menu-link i { font-size: 1.1rem; transition: var(--transition); }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+
+        .top-header {
+            background: var(--bg-card);
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title h2 { font-size: 1.4rem; font-weight: 700; }
+        .page-title p { font-size: 0.85rem; color: var(--text-muted); }
+
+        .content-body { padding: 30px; animation: fadeInUp 0.4s ease-out; }
+
+        /* SISTEMA DE ABAS (ESTILO EXCEL) */
+        .tabs-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e4e7eb;
+            padding: 8px 12px 0 12px;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-item {
+            padding: 10px 20px;
+            background: #d1d8e0;
+            color: #4b6584;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 8px 8px 0 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-item:hover { background: #cbd5e1; color: #2d3748; }
+        
+        .tab-item.active {
+            background: var(--bg-card);
+            color: var(--accent-purple);
+            border-top: 3px solid var(--accent-purple);
+            box-shadow: 0 -3px 8px rgba(0,0,0,0.03);
+        }
+
+        .btn-add-tab {
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+        .btn-add-tab:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* CONTAINER DA PLANILHA */
+        .sheet-container {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            border: 1px solid var(--border-color);
+            border-top: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .sheet-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-action {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-download { background: var(--accent-blue); color: white; }
+        .btn-download:hover { background: #0765b2; }
+
+        .btn-save { background: var(--accent-green); color: white; }
+        .btn-save:hover { background: #00a383; }
+
+        .btn-add-row { background: var(--accent-purple); color: white; }
+        .btn-add-row:hover { background: #5b4cdb; }
+
+        /* TABELA EDITÁVEL */
+        .table-responsive { width: 100%; overflow-x: auto; max-height: 550px; border-radius: 8px; border: 1px solid var(--border-color); }
+        
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; background: #fff; }
+        th { background: #f8f9fa; color: var(--text-main); padding: 12px 16px; font-weight: 700; border-bottom: 2px solid var(--border-color); position: sticky; top: 0; z-index: 10; }
+        td { padding: 10px 16px; border-bottom: 1px solid var(--border-color); color: #4a5568; }
+        tr:hover { background-color: #f8fafc; }
+
+        td input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+        td input:focus {
+            background: #fff;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+            outline: none;
+        }
+
+        .btn-delete-row {
+            background: rgba(214, 48, 49, 0.1);
+            color: var(--accent-red);
+            border: none;
+            width: 32px; height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .btn-delete-row:hover { background: var(--accent-red); color: white; }
+
+        /* NOTIFICAÇÃO FLUTUANTE */
+        #toast {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #2d3748; color: white;
+            padding: 12px 24px; border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: 600; display: none; z-index: 1000;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; }
+            .sidebar span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA LATERAL (SIDEBAR) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Painel Gestão</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/admin" class="menu-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Início / Visão Geral</span>
+                </a>
+            </li>
+            <li>
+                <a href="/estoque" class="menu-link">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Catálogo & Estoque</span>
+                </a>
+            </li>
+            <li>
+                <a href="/estoque/baixo" class="menu-link">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Estoque Baixo</span>
+                </a>
+            </li>
+            <li>
+                <a href="/planilha" class="menu-link active">
+                    <i class="fa-solid fa-table"></i>
+                    <span>Editor de Planilha</span>
+                </a>
+            </li>
+            <li>
+                <a href="/importar" class="menu-link">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>Importação de Dados</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="page-title">
+                <h2>Editor de Planilhas e Abas</h2>
+                <p>Gerencie múltiplas abas dinâmicas estilo Excel</p>
+            </div>
+        </header>
+
+        <main class="content-body">
+
+            <!-- SISTEMA DE ABAS (ORELHAS) -->
+            <div class="tabs-bar">
+                {% for aba in abas %}
+                    <a href="/planilha/{{ aba }}" class="tab-item {% if aba == aba_atual %}active{% endif %}">
+                        <i class="fa-solid fa-file-excel"></i> {{ aba }}
+                    </a>
+                {% endfor %}
+                <button type="button" class="btn-add-tab" onclick="criarNovaAba()">
+                    <i class="fa-solid fa-plus"></i> Nova Aba
+                </button>
+            </div>
+
+            <!-- CORPO DA PLANILHA -->
+            <div class="sheet-container">
+                <div class="sheet-actions">
+                    <div>
+                        <h3 style="font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: var(--accent-purple);">
+                            Aba Atual: {{ aba_atual }}
+                        </h3>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="/baixar/{{ aba_atual }}" class="btn-action btn-download">
+                            <i class="fa-solid fa-download"></i> Baixar Planilha
+                        </a>
+                        <button type="button" class="btn-action btn-add-row" onclick="adicionarLinha()">
+                            <i class="fa-solid fa-plus"></i> Adicionar Linha
+                        </button>
+                        <button type="button" class="btn-action btn-save" onclick="salvarPlanilha()">
+                            <i class="fa-solid fa-floppy-disk"></i> Salvar Alterações
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="tabelaPlanilha">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome do Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço (R$)</th>
+                                <th>Quantidade</th>
+                                <th>Imagem</th>
+                                <th style="width: 60px; text-align: center;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in produtos %}
+                            <tr>
+                                <td><input type="text" name="id" value="{{ p.id }}"></td>
+                                <td><input type="text" name="nome" value="{{ p.nome }}"></td>
+                                <td><input type="text" name="categoria" value="{{ p.categoria }}"></td>
+                                <td><input type="text" name="preco" value="{{ p.preco }}"></td>
+                                <td><input type="text" name="quantidade" value="{{ p.quantidade }}"></td>
+                                <td><input type="text" name="imagem" value="{{ p.imagem }}"></td>
+                                <td style="text-align: center;">
+                                    <button type="button" class="btn-delete-row" onclick="removerLinha(this)">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- NOTIFICAÇÃO -->
+    <div id="toast">Alterações salvas com sucesso!</div>
+
+    <!-- SCRIPT DE MANIPULAÇÃO E AJAX -->
+    <script>
+        const abaAtual = "{{ aba_atual }}";
+
+        function criarNovaAba() {
+            let nomeAba = prompt("Digite o nome da nova aba/planilha:");
+            if (nomeAba) {
+                nomeAba = nomeAba.trim().toLowerCase().replace(/[^a-z0-9_\-]/g, '_');
+                if (nomeAba) {
+                    window.location.href = `/planilha/${nomeAba}`;
+                }
+            }
+        }
+
+        function adicionarLinha() {
+            const tbody = document.querySelector("#tabelaPlanilha tbody");
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="text" name="id" value=""></td>
+                <td><input type="text" name="nome" value=""></td>
+                <td><input type="text" name="categoria" value="Geral"></td>
+                <td><input type="text" name="preco" value="0.00"></td>
+                <td><input type="text" name="quantidade" value="0"></td>
+                <td><input type="text" name="imagem" value=""></td>
+                <td style="text-align: center;">
+                    <button type="button" class="btn-delete-row" onclick="removerLinha(this)">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        function removerLinha(btn) {
+            const tr = btn.closest('tr');
+            tr.remove();
+        }
+
+        function mostrarToast(mensagem, erro = false) {
+            const toast = document.getElementById('toast');
+            toast.innerText = mensagem;
+            toast.style.background = erro ? '#d63031' : '#00b894';
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        function salvarPlanilha() {
+            const linhas = document.querySelectorAll("#tabelaPlanilha tbody tr");
+            const dados = [];
+
+            linhas.forEach(tr => {
+                const inputs = tr.querySelectorAll('input');
+                dados.push({
+                    id: inputs[0].value,
+                    nome: inputs[1].value,
+                    categoria: inputs[2].value,
+                    preco: inputs[3].value,
+                    quantidade: inputs[4].value,
+                    imagem: inputs[5].value
+                });
+            });
+
+            fetch(`/api/salvar_planilha/${abaAtual}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dados)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'sucesso') {
+                    mostrarToast(data.mensagem);
+                } else {
+                    mostrarToast(data.mensagem, true);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                mostrarToast('Erro ao comunicar com o servidor.', true);
+            });
+        }
+    </script>
+</body>
+</html>
